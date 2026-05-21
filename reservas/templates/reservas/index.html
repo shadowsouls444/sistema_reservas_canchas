@@ -1,0 +1,27 @@
+{% extends "reservas/base.html" %}
+
+{% block contenido %}
+
+<h2 class="mb-4">Canchas de Fútbol Disponibles</h2>
+
+{% if lista_canchas %}
+    <div class="row">
+    {% for cancha in lista_canchas %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ cancha.nombre }}</h5>
+                    <p class="card-text">{{ cancha.descripcion }}</p>
+                    <p class="card-text"><small class="text-muted">Capacidad: {{ cancha.capacidad }} jugadores</small></p>
+                    <a href="{% url 'reservas:detalle_cancha' cancha.id %}" class="btn btn-primary">Ver y Reservar</a>
+                    <a href="{% url 'reservas:editar_cancha' cancha.id %}" class="btn btn-primary">Editar cancha</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted">No hay canchas registradas aún.</p>
+{% endif %}
+
+{% endblock %}

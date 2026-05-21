@@ -1,0 +1,4 @@
+gunicorn==26.0.0
+numpy==2.4.4
+packaging==26.2
+whitenoise==6.12.0

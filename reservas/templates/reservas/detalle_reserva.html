@@ -1,0 +1,43 @@
+{% extends "reservas/base.html" %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title mb-4">Detalle de Reserva</h4>
+
+                <p><strong>Estudiante:</strong> {{ reserva.nombre_estudiante }}</p>
+                <p><strong>Cancha:</strong> {{ reserva.cancha }}</p>
+                <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+                <p><strong>Hora de inicio:</strong> {{ reserva.hora_inicio }}</p>
+                <p><strong>Hora de fin:</strong> {{ reserva.hora_fin }}</p>
+                <p><strong>Estado:</strong>
+                    {% if reserva.estado == "activa" %}
+                        <span class="badge bg-success">Activa</span>
+                    {% else %}
+                        <span class="badge bg-danger">Cancelada</span>
+                    {% endif %}
+                </p>
+
+                {% if reserva.estado == "activa" %}
+                <hr>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'reservas:editar' reserva.id %}" class="btn btn-primary">Editar reserva</a>
+                    <form action="{% url 'reservas:cancelar' reserva.id %}" method="post">
+                    {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Cancelar reserva</button>
+                    </form>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<br>
+<a href="{% url 'reservas:index' %}" class="btn btn-outline-secondary">Volver a canchas</a>
+
+{% endblock %}

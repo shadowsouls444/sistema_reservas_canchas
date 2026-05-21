@@ -1,0 +1,36 @@
+{% extends "reservas/base.html" %}
+
+{% block contenido %}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold mb-3">Sistema de Reservas</h1>
+    <p class="lead text-muted mb-5">Reserva tu cancha de fútbol de manera fácil y rápida</p>
+
+    <div class="row justify-content-center gap-3">
+
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body text-center py-4">
+                    <h1>🏟️</h1>
+                    <h5 class="card-title mt-2">Canchas</h5>
+                    <p class="card-text text-muted">Ver todas las canchas disponibles y hacer una reserva</p>
+                    <a href="/reservas/" class="btn btn-primary w-100">Ver Canchas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body text-center py-4">
+                    <h1>⚙️</h1>
+                    <h5 class="card-title mt-2">Administración</h5>
+                    <p class="card-text text-muted">Gestionar canchas y reservas desde el panel admin</p>
+                    <a href="/admin/" class="btn btn-outline-secondary w-100">Ir al Admin</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
